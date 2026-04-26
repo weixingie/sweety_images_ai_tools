@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AI 智能工具集 | SOP + ECRS 精益分析</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f5f7fc 0%, #e9eef5 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 2.4rem;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            color: #4a5568;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 40px -16px rgba(0,0,0,0.2);
+        }
+
+        /* 卡片顶部图片区域 */
+        .card-image {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            background-color: #f0f2f8;
+        }
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .card:hover .card-image img {
+            transform: scale(1.03);
+        }
+
+        /* 卡片头部 */
+        .card-header {
+            padding: 20px 24px 12px 24px;
+            border-bottom: 1px solid #edf2f7;
+        }
+        .card-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .header-icon {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+        .badge {
+            background: #e2e8f0;
+            color: #2c3e66;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-left: 8px;
+        }
+
+        /* iframe 容器 + 备用图片提示 */
+        .iframe-container {
+            flex: 1;
+            position: relative;
+            background: #f8fafc;
+            min-height: 520px;
+            border-top: 1px solid #eef2f6;
+            border-bottom: 1px solid #eef2f6;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+        /* 备用提示：使用图片，居中，可点击 */
+        .fallback-image {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #ffffff;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .fallback-image img {
+            max-width: 85%;
+            max-height: 85%;
+            width: auto;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .fallback-image img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 18px 32px rgba(0,0,0,0.2);
+        }
+
+        .card-footer {
+            padding: 16px 24px;
+            background: #fefefe;
+            text-align: center;
+            border-top: 1px solid #eef2f6;
+        }
+        .card-footer a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .card-footer a:hover {
+            text-decoration: underline;
+            color: #1e40af;
+        }
+
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .iframe-container {
+                min-height: 420px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🧠 AI 工业智能引擎</h1>
+        <p>标准化作业 · 精益动作分析 | SOP + ECRS 深度融合</p>
+    </div>
+
+    <div class="grid">
+        <!-- 卡片1：智能SOP系统 -->
+        <div class="card">
+            <div class="card-image">
+                <!-- 👇 请替换成你自己的图片地址 -->
+                <img src="https://picsum.photos/id/149/800/400" alt="SOP智能生成示意图">
+            </div>
+            <div class="card-header">
+                <h2>
+                    <img class="header-icon" src="https://picsum.photos/id/26/80/80" alt="icon">
+                    智能SOP生成系统
+                    <span class="badge">AI驱动 · 标准化</span>
+                </h2>
+            </div>
+            <div class="iframe-container" id="sop-container">
+                <iframe src="http://www.weijiezhiyi.com/AI_SOP/" title="智能SOP生成系统"></iframe>
+                <!-- 方式一：完全用图片替代文字，点击图片打开链接 -->
+                <div class="fallback-image" id="sop-fallback" onclick="window.open('http://www.weijiezhiyi.com/AI_SOP/', '_blank')">
+                    <!-- 👇 请把 src 替换成你自己的提示图片地址 -->
+                    <img src="images/sop_tip" alt="点击打开智能SOP系统">
+                </div>
+            </div>
+            <div class="card-footer">
+                <a href="http://www.weijiezhiyi.com/AI_SOP/" target="_blank" rel="noopener noreferrer">🔗 在新标签页中访问 →</a>
+            </div>
+        </div>
+
+        <!-- 卡片2：AI-ECRS 系统 -->
+        <div class="card">
+            <div class="card-image">
+                <img src="https://picsum.photos/id/149/800/400" alt="ECRS精益分析示意图">
+            </div>
+            <div class="card-header">
+                <h2>
+                    <img class="header-icon" src="https://picsum.photos/id/27/80/80" alt="icon">
+                    AI-动作分析agent
+                    <span class="badge">ECRS · 精益改善</span>
+                </h2>
+            </div>
+            <div class="iframe-container" id="ecrs-container">
+                <iframe src="http://www.weijiezhiyi.com/AI_ECRS/" title="AI-动作分析 ECRS"></iframe>
+                <div class="fallback-image" id="ecrs-fallback" onclick="window.open('http://www.weijiezhiyi.com/AI_ECRS/', '_blank')">
+                    <img src="images/ecrs_tip" alt="点击打开ECRS动作分析">
+                </div>
+            </div>
+            <div class="card-footer">
+                <a href="http://www.weijiezhiyi.com/AI_ECRS/" target="_blank" rel="noopener noreferrer">🔗 在新标签页中访问 →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 因为目标网站设置了 X-Frame-Options，无法嵌入，直接隐藏 iframe，显示可点击的图片提示
+    (function() {
+        // SOP 卡片
+        const sopIframe = document.querySelector('#sop-container iframe');
+        const sopFallback = document.getElementById('sop-fallback');
+        if (sopIframe && sopFallback) {
+            sopIframe.style.display = 'none';
+            sopFallback.style.display = 'flex';
+        }
+        // ECRS 卡片
+        const ecrsIframe = document.querySelector('#ecrs-container iframe');
+        const ecrsFallback = document.getElementById('ecrs-fallback');
+        if (ecrsIframe && ecrsFallback) {
+            ecrsIframe.style.display = 'none';
+            ecrsFallback.style.display = 'flex';
+        }
+    })();
+</script>
+</body>
+</html>
